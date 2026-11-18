@@ -1,0 +1,14 @@
+========= GRANDSTAY HOTEL =========
+Receipt / Booking #1001
+Guest: sadman
+Phone: +880 1805737404
+Room: 401 (Suite)
+Nights: 5
+Rate per night: ৳7500.0
+Room subtotal: ৳37500.0
+Additional services: ৳0.0
+TOTAL: ৳37500.0
+Payment: Cash
+Paid (simulation): ৳37500.0
+==================================
+Thank you for staying with us!
