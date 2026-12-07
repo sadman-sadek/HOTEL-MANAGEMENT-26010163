@@ -1,5 +1,6 @@
-import javax.swing.*;import javax.swing.table.*;import java.awt.*;import java.util.*;
-public class MainFrame extends JFrame {
+import java.awt.*;
+import java.util.*;
+import javax.swing.*;public class MainFrame extends JFrame {
     private HotelManager hm=new HotelManager(); private JTextArea output=new JTextArea(18,65);
     public MainFrame(){
         setTitle("GrandStay Hotel Management");setSize(900,650);setLocationRelativeTo(null);setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -16,9 +17,13 @@ public class MainFrame extends JFrame {
     }
     private void addButton(JPanel p,String name,Runnable r){JButton b=new JButton(name);b.addActionListener(e->r.run());p.add(b);}
     private void show(String s){output.setText(s);}
-    private void dashboard(){show("DASHBOARD\n================================\nRooms total: "+hm.getRooms().size()+"\nOccupied rooms: "+hm.occupied()+"\nAvailable rooms: "+hm.availableRooms().size()+"\nBookings total: "+hm.getBookings().size()+"\nSimulated revenue: ৳"+hm.revenue()+"\n\nChoose an operation above.");}
+    private void dashboard(){show("DASHBOARD\n================================\nRooms total: "+hm.getRooms().size()+"\nOccupied rooms: "+hm.occupied()+
+    "\nAvailable rooms: "+hm.availableRooms().size()+"\nBookings total: "+hm.getBookings().size()+"\nSimulated revenue: ৳"+hm.revenue()+"\n\nChoose an operation above.");}
     private void rooms(){StringBuilder s=new StringBuilder("ROOM LIST\n================================\n");for(Room r:hm.getRooms())s.append(r).append("\n");show(s.toString());}
-    private void addRoom(){try{int n=Integer.parseInt(JOptionPane.showInputDialog(this,"Room number:"));String[] types={"Single","Double","Deluxe","Suite"};String t=(String)JOptionPane.showInputDialog(this,"Room type:", "Room type",JOptionPane.QUESTION_MESSAGE,null,types,types[0]);if(t==null)return;double rate=Double.parseDouble(JOptionPane.showInputDialog(this,"Rate per night (৳):"));if(hm.addRoom(n,t,rate)){JOptionPane.showMessageDialog(this,"Room added.");rooms();}else JOptionPane.showMessageDialog(this,"Room number already exists or rate invalid.");}catch(Exception ex){JOptionPane.showMessageDialog(this,"Invalid input.");}}
+    private void addRoom(){try{int n=Integer.parseInt(JOptionPane.showInputDialog(this,"Room number:"));String[] types={"Single","Double","Deluxe","Suite"};String t=(String)JOptionPane.
+    showInputDialog(this,"Room type:", "Room type",JOptionPane.QUESTION_MESSAGE,null,types,types[0]);if(t==null)return;double rate=Double.parseDouble(JOptionPane.showInputDialog(this,
+    "Rate per night (৳):"));if(hm.addRoom(n,t,rate)){JOptionPane.showMessageDialog(this,"Room added.");rooms();}else JOptionPane.showMessageDialog(this,"Room number already exists or rate invalid.");}
+    catch(Exception ex){JOptionPane.showMessageDialog(this,"Invalid input.");}}
     private void booking(){
         try {
             String name=JOptionPane.showInputDialog(this,"Guest name:");
@@ -72,13 +77,21 @@ public class MainFrame extends JFrame {
         for(Booking b:hm.getBookings())if(query.isBlank()||String.valueOf(b.getId()).contains(query.trim())||b.getGuest().getName().toLowerCase().contains(query.trim().toLowerCase()))s.append(b).append("\n");
         show(s.toString());
     }
-    private void statusAction(boolean in){try{int id=Integer.parseInt(JOptionPane.showInputDialog(this,"Booking ID:"));boolean ok=in?hm.checkIn(id):hm.checkOut(id);JOptionPane.showMessageDialog(this,ok?(in?"Check-in complete.":"Check-out complete."):"Action failed. Check booking ID and status.");dashboard();}catch(Exception ex){JOptionPane.showMessageDialog(this,"Invalid ID.");}}
-    private void cancel(){try{int id=Integer.parseInt(JOptionPane.showInputDialog(this,"Booking ID to cancel:"));if(hm.cancel(id))JOptionPane.showMessageDialog(this,"Booking cancelled.");else JOptionPane.showMessageDialog(this,"Cancellation not possible.");dashboard();}catch(Exception ex){JOptionPane.showMessageDialog(this,"Invalid ID.");}}
+    private void statusAction(boolean in){try{int id=Integer.parseInt(JOptionPane.showInputDialog(this,"Booking ID:"));boolean ok=in?hm.checkIn(id):hm.checkOut(id);JOptionPane.showMessageDialog(this,ok?(in?
+    "Check-in complete.":"Check-out complete."):
+    "Action failed. Check booking ID and status.");dashboard();}catch(Exception ex){JOptionPane.showMessageDialog(this,"Invalid ID.");}}
+    private void cancel(){try{int id=Integer.parseInt(JOptionPane.showInputDialog(this,"Booking ID to cancel:"));if(hm.cancel(id))JOptionPane.showMessageDialog(this,"Booking cancelled.")
+    ;else JOptionPane.showMessageDialog
+    (this,"Cancellation not possible.");dashboard();}catch(Exception ex){JOptionPane.showMessageDialog(this,"Invalid ID.");}}
     private void billing(){
-        try{int id=Integer.parseInt(JOptionPane.showInputDialog(this,"Booking ID:"));Booking b=hm.findBooking(id);if(b==null){JOptionPane.showMessageDialog(this,"Booking not found.");return;}Room r=hm.findRoom(b.getRoomNumber());if(r==null)return;
+        try{int id=Integer.parseInt(JOptionPane.showInputDialog(this,"Booking ID:"));Booking b=hm.findBooking(id);if(b==null){JOptionPane.showMessageDialog(this,"Booking not found.");return;}
+        Room r=hm.findRoom(b.getRoomNumber());if(r==null)return;
             double extras=Double.parseDouble(JOptionPane.showInputDialog(this,"Additional services amount (৳), e.g. food/laundry:", "0"));b.setServiceCharges(Math.max(0,extras));Bill bill=new Bill(b,r);
             String receipt=bill.createReceipt();int choice=JOptionPane.showConfirmDialog(this,receipt+"\nSimulate payment of ৳"+bill.getTotal()+"?", "Bill",JOptionPane.YES_NO_OPTION);
-            if(choice==JOptionPane.YES_OPTION){String[] methods={"Cash","Card (simulation)","Mobile banking (simulation)"};String method=(String)JOptionPane.showInputDialog(this,"Payment method:", "Payment",JOptionPane.QUESTION_MESSAGE,null,methods,methods[0]);if(method!=null){b.setPaymentMethod(method);b.setPaidAmount(bill.getTotal());String finalReceipt=new Bill(b,r).createReceipt();DataStore.saveReceipt(finalReceipt,id);hm.saveAll();show(finalReceipt+"\nReceipt saved to data/receipts/receipt_"+id+".txt");}}
+            if(choice==JOptionPane.YES_OPTION){String[] methods={"Cash","Card (simulation)","Mobile banking (simulation)"};String method=(String)JOptionPane.showInputDialog(this,"Payment method:", "Payment",
+            JOptionPane.QUESTION_MESSAGE,null,methods,methods[0]);if(method!=null){b.setPaymentMethod(method);b.setPaidAmount(bill.getTotal());String finalReceipt=new Bill(b,r).createReceipt();
+            DataStore.saveReceipt(finalReceipt,id);hm.saveAll();show
+            (finalReceipt+"\nReceipt saved to data/receipts/receipt_"+id+".txt");}}
         }catch(Exception ex){JOptionPane.showMessageDialog(this,"Invalid bill input.");}
     }
 }

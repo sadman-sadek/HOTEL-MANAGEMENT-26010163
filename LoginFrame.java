@@ -1,4 +1,5 @@
-import javax.swing.*;import java.awt.*;
+import java.awt.*;
+import javax.swing.*;
 public class LoginFrame extends JFrame {
     private JTextField user=new JTextField("admin"); private JPasswordField pass=new JPasswordField();
     private static String password="admin123";
@@ -18,7 +19,8 @@ public class LoginFrame extends JFrame {
             String answer=JOptionPane.showInputDialog(this,"Recovery question: What is the hotel name?");
             if(answer!=null&&answer.trim().equalsIgnoreCase("GrandStay")){
                 String np=JOptionPane.showInputDialog(this,"Enter new password:");
-                if(np!=null&&!np.trim().isEmpty()){password=np;JOptionPane.showMessageDialog(this,"Password reset for this session. Default password will return when app restarts.");}
+                if(np!=null&&!np.trim().isEmpty()){password=np;JOptionPane.showMessageDialog
+                (this,"Password reset for this session. Default password will return when app restarts.");}
             }else if(answer!=null)JOptionPane.showMessageDialog(this,"Incorrect recovery answer.");
         });
     }
