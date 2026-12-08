@@ -1,6 +1,7 @@
 import java.awt.*;
 import java.util.*;
-import javax.swing.*;public class MainFrame extends JFrame {
+import javax.swing.*;
+public class MainFrame extends JFrame {
     private HotelManager hm=new HotelManager(); private JTextArea output=new JTextArea(18,65);
     public MainFrame(){
         setTitle("GrandStay Hotel Management");setSize(900,650);setLocationRelativeTo(null);setDefaultCloseOperation(EXIT_ON_CLOSE);
