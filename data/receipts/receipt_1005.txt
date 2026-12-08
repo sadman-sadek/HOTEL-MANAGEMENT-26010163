@@ -1,0 +1,14 @@
+========= GRANDSTAY HOTEL =========
+Receipt / Booking #1005
+Guest: naim
+Phone: +880 1805737404
+Room: 101 (Single)
+Nights: 2
+Rate per night: ৳1800.0
+Room subtotal: ৳3600.0
+Additional services: ৳500.0
+TOTAL: ৳4100.0
+Payment: Mobile banking (simulation)
+Paid (simulation): ৳4100.0
+==================================
+Thank you for staying with us!

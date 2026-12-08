@@ -1,4 +1,4 @@
-import java.io.Serializable;
+import java.io.Serializable; // in class change no error 
 public class Booking implements Serializable {
     private static final long serialVersionUID = 1L;
     private int id, roomNumber, nights;

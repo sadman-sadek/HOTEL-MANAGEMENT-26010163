@@ -8,7 +8,7 @@ import javax.swing.*;public class MainFrame extends JFrame {
         JPanel buttons=new JPanel(new GridLayout(3,3,8,8));
         addButton(buttons,"Dashboard",this::dashboard);addButton(buttons,"Rooms",this::rooms);
         addButton(buttons,"Add Room",this::addRoom);addButton(buttons,"New Booking",this::booking);
-        addButton(buttons,"Bookings / Search",this::bookings);addButton(buttons,"Check In",()->statusAction(true));
+        addButton(buttons,"Bookings / Search",this::bookings);addButton(buttons,"Check In",()->statusAction(true)); //for check in out
         addButton(buttons,"Check Out",()->statusAction(false));addButton(buttons,"Cancel Booking",this::cancel);
         addButton(buttons,"Billing / Payment",this::billing);
         JPanel top=new JPanel();top.add(new JLabel("GrandStay Hotel — Reception Console"));
